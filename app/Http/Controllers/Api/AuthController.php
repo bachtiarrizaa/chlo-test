@@ -19,7 +19,7 @@ class AuthController extends Controller
                 ], 401);
             }
 
-            $user = auth()->user();
+            $user = auth()->user()->load('role');
             $token = $user->createToken('auth_token')->plainTextToken;
 
             return response()->json([
