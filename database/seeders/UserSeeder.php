@@ -13,7 +13,8 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
-        // create admin user
+        // Role IDs: 1:admin, 2:director, 3:manager, 4:staff
+
         User::create([
             'name' => 'Admin User',
             'email' => 'admin@example.com',
@@ -35,16 +36,15 @@ class UserSeeder extends Seeder
             'email' => 'manager@example.com',
             'password' => bcrypt('password'),
             'role_id' => 3,
-            'department_id' => 4,
+            'department_id' => null,
         ]);
-
 
         User::create([
             'name' => 'Staff User',
             'email' => 'staff@example.com',
             'password' => bcrypt('password'),
             'role_id' => 4,
-            'department_id' => 4,
+            'department_id' => null,
         ]);
     }
 }
